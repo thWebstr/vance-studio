@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Private Consultation — Vance Studio</title>
+  <meta name="description" content="Schedule a private interior architecture consultation with Vance Studio in Amsterdam." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,wght@0,9..144,100,400..800;1,9..144,100,400..600&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="brand-mark" aria-label="Vance Studio Home">
+        <img src="assets/images/vance-logo.png" alt="Vance Studio monogram" class="brand-mark__logo" />
+        <span class="brand-mark__word">Vance Studio</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <a href="projects.html" class="site-nav__link">Projects</a>
+        <a href="studio.html" class="site-nav__link">Studio</a>
+        <a href="contact.html" class="site-nav__link is-active">Contact</a>
+      </nav>
+
+      <button class="menu-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <span class="menu-toggle__line"></span>
+        <span class="menu-toggle__line"></span>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-drawer__nav" aria-label="Mobile Navigation">
+      <a href="index.html" class="mobile-drawer__link">Home</a>
+      <a href="projects.html" class="mobile-drawer__link">Projects</a>
+      <a href="studio.html" class="mobile-drawer__link">Studio</a>
+      <a href="contact.html" class="mobile-drawer__link">Contact</a>
+    </nav>
+    <div class="mobile-drawer__meta">
+      <span>Herengracht, Amsterdam — By Appointment Only</span>
+      <span>hello@vancestudio.nl · +31 20 000 0000</span>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-top">
+      <div class="container">
+        <h1 class="display-xl reveal">Begin a Conversation</h1>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container contact-split">
+        <!-- Left: Burgundy Atelier Dossier -->
+        <aside class="contact-details reveal" aria-label="Atelier Contact Details">
+          <div>
+            <h2 class="contact-details__heading">Amsterdam Atelier</h2>
+
+            <div class="contact-details__block">
+              <span class="contact-details__label">Address</span>
+              <p>Herengracht, Amsterdam<br />By private appointment only</p>
+            </div>
+
+            <div class="contact-details__block">
+              <span class="contact-details__label">Direct Inquiries</span>
+              <div>
+                <a href="mailto:hello@vancestudio.nl" class="contact-details__link">hello@vancestudio.nl</a>
+              </div>
+              <div>
+                <a href="tel:+31200000000" class="contact-details__link">+31 20 000 0000</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-crop">
+            <img src="assets/images/atelier-oost.jpg" alt="Atelier Oost interior detail with espresso timber and burgundy velvet" loading="lazy" />
+          </div>
+        </aside>
+
+        <!-- Right: Stone Consultation Sheet -->
+        <div class="contact-form-panel reveal reveal-delay-1">
+          <p class="contact-form-panel__intro">Share the contours of your commission.</p>
+
+          <form id="inquiry-form" class="inquiry-form" novalidate>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="full-name">Full Name</label>
+                <input type="text" id="full-name" name="fullName" placeholder="e.g. Hendrik van der Berg" required />
+              </div>
+
+              <div class="form-field">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="name@domain.com" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="project-type">Project Type</label>
+                <select id="project-type" name="projectType" required>
+                  <option value="" disabled selected>Select commission scope</option>
+                  <option value="residential">Private Residence</option>
+                  <option value="coastal">Coastal Turnkey Retreat</option>
+                  <option value="hospitality">Boutique Hospitality / Salon</option>
+                  <option value="advisory">Architectural Advisory</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="location">Location</label>
+                <input type="text" id="location" name="location" placeholder="City or region" required />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="notes">Vision / Notes</label>
+              <textarea id="notes" name="notes" placeholder="Share your timeline, property details, or architectural aspirations..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">
+              Submit Inquiry <span aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <div id="form-confirmation" class="form-confirmation" role="status" aria-live="polite">
+            <h2 class="form-confirmation__title">Thank you, <span id="guest-name"></span>.</h2>
+            <p class="text-muted">
+              Your private inquiry has been received by our Amsterdam atelier. A senior partner will respond within two business days to arrange an introductory conversation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-invite reveal">
+        <a href="projects.html" class="footer-invite__link">Explore our recent works →</a>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-col">
+          <span class="footer-col__label">Atelier</span>
+          <p>Herengracht, Amsterdam</p>
+          <p>The Netherlands</p>
+          <p>By Appointment Only</p>
+        </div>
+        <div class="footer-col">
+          <span class="footer-col__label">Direct</span>
+          <a href="mailto:hello@vancestudio.nl">hello@vancestudio.nl</a>
+          <a href="tel:+31200000000">+31 20 000 0000</a>
+        </div>
+        <div class="footer-col">
+          <span class="footer-col__label">Navigation</span>
+          <a href="projects.html">Selected Works</a>
+          <a href="studio.html">Studio &amp; Process</a>
+          <a href="contact.html">Private Consultation</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Vance Studio — A conceptual interior architecture showcase by Raventech Studio.</span>
+        <span>Amsterdam · Rotterdam · Europe</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

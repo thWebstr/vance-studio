@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Study — Vance Studio</title>
+  <meta name="description" content="Architectural case study and material palette by Vance Studio." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,wght@0,9..144,100,400..800;1,9..144,100,400..600&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="brand-mark" aria-label="Vance Studio Home">
+        <img src="assets/images/vance-logo.png" alt="Vance Studio monogram" class="brand-mark__logo" />
+        <span class="brand-mark__word">Vance Studio</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <a href="projects.html" class="site-nav__link is-active">Projects</a>
+        <a href="studio.html" class="site-nav__link">Studio</a>
+        <a href="contact.html" class="site-nav__link">Contact</a>
+      </nav>
+
+      <button class="menu-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <span class="menu-toggle__line"></span>
+        <span class="menu-toggle__line"></span>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-drawer__nav" aria-label="Mobile Navigation">
+      <a href="index.html" class="mobile-drawer__link">Home</a>
+      <a href="projects.html" class="mobile-drawer__link">Projects</a>
+      <a href="studio.html" class="mobile-drawer__link">Studio</a>
+      <a href="contact.html" class="mobile-drawer__link">Contact</a>
+    </nav>
+    <div class="mobile-drawer__meta">
+      <span>Herengracht, Amsterdam — By Appointment Only</span>
+      <span>hello@vancestudio.nl · +31 20 000 0000</span>
+    </div>
+  </div>
+
+  <main data-case-study>
+    <!-- 1. Full-Bleed Opening Image & Metadata Strip -->
+    <section class="case-hero">
+      <div class="container">
+        <div class="case-hero__head reveal">
+          <span class="micro-label" data-field="index">01 — RESIDENTIAL</span>
+          <h1 class="display-xl" data-field="title" style="margin-top: 0.75rem;">Herengracht Townhouse</h1>
+        </div>
+
+        <div class="case-hero__image reveal reveal-delay-1">
+          <img data-field="hero-img" src="assets/images/herengracht.jpg" alt="Herengracht Townhouse living room" />
+        </div>
+
+        <dl class="case-meta reveal reveal-delay-2">
+          <div>
+            <dt class="case-meta__label">Location</dt>
+            <dd class="case-meta__value" data-field="location">Amsterdam, NL</dd>
+          </div>
+          <div>
+            <dt class="case-meta__label">Year</dt>
+            <dd class="case-meta__value" data-field="year">2026</dd>
+          </div>
+          <div>
+            <dt class="case-meta__label">Scope</dt>
+            <dd class="case-meta__value" data-field="scope">Full Architecture &amp; Turnkey</dd>
+          </div>
+          <div>
+            <dt class="case-meta__label">Area</dt>
+            <dd class="case-meta__value" data-field="area">420 m²</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 2. The Brief & Narrative -->
+    <section class="section">
+      <div class="container case-narrative">
+        <div class="reveal">
+          <h2 class="display-md" data-field="brief-heading" style="margin-bottom: 1.5rem;">
+            Restoring canal-house grandeur with quiet restraint.
+          </h2>
+          <div class="case-narrative__body text-muted" data-field="paragraphs">
+            <p>
+              Behind an eighteenth-century brick facade on the Herengracht, the brief called for a serene primary residence that honoured historic proportions without feeling like a museum.
+            </p>
+            <p>
+              Warm cream limewash tempers the northern Dutch light, while smoked oak herringbone floors and honed travertine hearths anchor the rooms in tactile permanence.
+            </p>
+          </div>
+        </div>
+
+        <div class="case-narrative__crop reveal reveal-delay-1">
+          <img data-field="crop-img" src="assets/images/atelier-oost.jpg" alt="Architectural material detail" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Material Palette Band (Stone Background) -->
+    <section class="section section--stone">
+      <div class="container">
+        <div class="reveal">
+          <h2 class="display-lg">Tactile Foundations</h2>
+        </div>
+
+        <div class="material-grid reveal reveal-delay-1" data-field="materials">
+          <article class="material-card">
+            <div class="material-card__swatch" style="background-color: #5E4634;" aria-hidden="true"></div>
+            <h3 class="material-card__name">Smoked Oak</h3>
+            <p class="material-card__note">Wide-plank herringbone parquet finished in matte natural oil.</p>
+          </article>
+          <article class="material-card">
+            <div class="material-card__swatch" style="background-color: #EFEAE0;" aria-hidden="true"></div>
+            <h3 class="material-card__name">Cream Limewash</h3>
+            <p class="material-card__note">Hand-troweled mineral plaster softening the canal daylight.</p>
+          </article>
+          <article class="material-card">
+            <div class="material-card__swatch" style="background-color: #D6CCB9;" aria-hidden="true"></div>
+            <h3 class="material-card__name">Honed Travertine</h3>
+            <p class="material-card__note">Monolithic low tables and carved fireplace surrounds.</p>
+          </article>
+          <article class="material-card">
+            <div class="material-card__swatch" style="background-color: #4B1C23;" aria-hidden="true"></div>
+            <h3 class="material-card__name">Burgundy Mohair</h3>
+            <p class="material-card__note">Deep pile upholstery lending acoustic and visual warmth.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Next Project Transition -->
+    <section class="next-project">
+      <div class="container reveal">
+        <span class="micro-label">Next Commission</span>
+        <br />
+        <a href="project-detail.html?project=kustlijn" class="next-project__link" data-field="next-link">
+          Villa Kustlijn →
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-invite reveal">
+        <a href="contact.html" class="footer-invite__link">Begin a private conversation →</a>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-col">
+          <span class="footer-col__label">Atelier</span>
+          <p>Herengracht, Amsterdam</p>
+          <p>The Netherlands</p>
+          <p>By Appointment Only</p>
+        </div>
+        <div class="footer-col">
+          <span class="footer-col__label">Direct</span>
+          <a href="mailto:hello@vancestudio.nl">hello@vancestudio.nl</a>
+          <a href="tel:+31200000000">+31 20 000 0000</a>
+        </div>
+        <div class="footer-col">
+          <span class="footer-col__label">Navigation</span>
+          <a href="projects.html">Selected Works</a>
+          <a href="studio.html">Studio &amp; Process</a>
+          <a href="contact.html">Private Consultation</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Vance Studio — A conceptual interior architecture showcase by Raventech Studio.</span>
+        <span>Amsterdam · Rotterdam · Europe</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

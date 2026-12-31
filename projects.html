@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selected Works — Vance Studio</title>
+  <meta name="description" content="Explore residential, coastal, and hospitality commissions by Vance Studio across the Netherlands and Europe." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,wght@0,9..144,100,400..800;1,9..144,100,400..600&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="brand-mark" aria-label="Vance Studio Home">
+        <img src="assets/images/vance-logo.png" alt="Vance Studio monogram" class="brand-mark__logo" />
+        <span class="brand-mark__word">Vance Studio</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <a href="projects.html" class="site-nav__link is-active">Projects</a>
+        <a href="studio.html" class="site-nav__link">Studio</a>
+        <a href="contact.html" class="site-nav__link">Contact</a>
+      </nav>
+
+      <button class="menu-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <span class="menu-toggle__line"></span>
+        <span class="menu-toggle__line"></span>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-drawer__nav" aria-label="Mobile Navigation">
+      <a href="index.html" class="mobile-drawer__link">Home</a>
+      <a href="projects.html" class="mobile-drawer__link">Projects</a>
+      <a href="studio.html" class="mobile-drawer__link">Studio</a>
+      <a href="contact.html" class="mobile-drawer__link">Contact</a>
+    </nav>
+    <div class="mobile-drawer__meta">
+      <span>Herengracht, Amsterdam — By Appointment Only</span>
+      <span>hello@vancestudio.nl · +31 20 000 0000</span>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-top">
+      <div class="container">
+        <h1 class="display-xl reveal">Selected Works</h1>
+        <p class="text-muted reveal reveal-delay-1" style="max-width: 52ch; margin-top: 1.25rem;">
+          A curated monograph of private residences, coastal sanctuaries, and intimate hospitality spaces shaped by natural light and tactile permanence.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <!-- Text-Only Filter Bar -->
+        <div class="filter-bar reveal" role="group" aria-label="Filter projects by discipline">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="residential" aria-pressed="false">Residential</button>
+          <button type="button" class="filter-btn" data-filter="coastal" aria-pressed="false">Coastal</button>
+          <button type="button" class="filter-btn" data-filter="hospitality" aria-pressed="false">Hospitality</button>
+        </div>
+
+        <!-- Alternating Editorial Grid -->
+        <div class="projects-grid">
+          <a href="project-detail.html?project=herengracht" class="work-card work-card--wide reveal" data-category="residential">
+            <div class="work-card__media work-card__media--landscape">
+              <img src="assets/images/herengracht.jpg" alt="Herengracht Townhouse living salon in Amsterdam" />
+            </div>
+            <div class="work-card__meta">
+              <h2 class="work-card__title">
+                <span class="work-card__index">01</span>Herengracht Townhouse
+              </h2>
+              <span class="work-card__location">Amsterdam — Residential · 420 m²</span>
+            </div>
+          </a>
+
+          <a href="project-detail.html?project=kustlijn" class="work-card work-card--left reveal" data-category="coastal">
+            <div class="work-card__media work-card__media--portrait">
+              <img src="assets/images/kustlijn.jpg" alt="Villa Kustlijn coastal retreat in Noordwijk" loading="lazy" />
+            </div>
+            <div class="work-card__meta">
+              <h2 class="work-card__title">
+                <span class="work-card__index">02</span>Villa Kustlijn
+              </h2>
+              <span class="work-card__location">Noordwijk — Coastal · 360 m²</span>
+            </div>
+          </a>
+
+          <a href="project-detail.html?project=atelier-oost" class="work-card work-card--right reveal reveal-delay-1" data-category="hospitality">
+            <div class="work-card__media work-card__media--landscape">
+              <img src="assets/images/atelier-oost.jpg" alt="Atelier Oost boutique salon in Rotterdam" loading="lazy" />
+            </div>
+            <div class="work-card__meta">
+              <h2 class="work-card__title">
+                <span class="work-card__index">03</span>Atelier Oost
+              </h2>
+              <span class="work-card__location">Rotterdam — Hospitality · 215 m²</span>
+            </div>
+          </a>
+
+          <a href="project-detail.html?project=vondel" class="work-card work-card--left reveal" data-category="residential">
+            <div class="work-card__media work-card__media--landscape">
+              <img src="assets/images/vondel.jpg" alt="Maison Vondel dining and library room in Amsterdam Zuid" loading="lazy" />
+            </div>
+            <div class="work-card__meta">
+              <h2 class="work-card__title">
+                <span class="work-card__index">04</span>Maison Vondel
+              </h2>
+              <span class="work-card__location">Amsterdam Zuid — Residential · 290 m²</span>
+            </div>
+          </a>
+
+          <a href="project-detail.html?project=duin" class="work-card work-card--right reveal reveal-delay-1" data-category="coastal">
+            <div class="work-card__media work-card__media--landscape">
+              <img src="assets/images/duin.jpg" alt="Paviljoen Duin coastal lounge in Bergen aan Zee" loading="lazy" />
+            </div>
+            <div class="work-card__meta">
+              <h2 class="work-card__title">
+                <span class="work-card__index">05</span>Paviljoen Duin
+              </h2>
+              <span class="work-card__location">Bergen aan Zee — Coastal · 310 m²</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="bottom-prompt reveal">
+          <div>
+            <h2 class="display-md">Planning a private renovation?</h2>
+          </div>
+          <a href="contact.html" class="editorial-link">
+            Request a Consultation <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-invite reveal">
+        <a href="contact.html" class="footer-invite__link">Begin a private conversation →</a>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-col">
+          <span class="footer-col__label">Atelier</span>
+          <p>Herengracht, Amsterdam</p>
+          <p>The Netherlands</p>
+          <p>By Appointment Only</p>
+        </div>
+        <div class="footer-col">
+          <span class="footer-col__label">Direct</span>
+          <a href="mailto:hello@vancestudio.nl">hello@vancestudio.nl</a>
+          <a href="tel:+31200000000">+31 20 000 0000</a>
+        </div>
+        <div class="footer-col">
+          <span class="footer-col__label">Navigation</span>
+          <a href="projects.html">Selected Works</a>
+          <a href="studio.html">Studio &amp; Process</a>
+          <a href="contact.html">Private Consultation</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Vance Studio — A conceptual interior architecture showcase by Raventech Studio.</span>
+        <span>Amsterdam · Rotterdam · Europe</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
