@@ -15,7 +15,52 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,wght@0,9..144,100,400..800;1,9..144,100,400..600&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
-<body class="has-hero">
+<body>
+  <!-- Animated 3D Burgundy Velvet Curtain with Gold Rope Tie-Backs -->
+  <div id="stage-curtains" class="stage-curtains" aria-hidden="true">
+    <div class="curtain-panel curtain-panel--left">
+      <svg class="curtain-fabric" viewBox="0 0 120 1000" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="velvet-base-l" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#22080C"/>
+            <stop offset="22%" stop-color="#4B1C23"/>
+            <stop offset="44%" stop-color="#6E2833"/>
+            <stop offset="68%" stop-color="#371016"/>
+            <stop offset="88%" stop-color="#581F28"/>
+            <stop offset="100%" stop-color="#260A0E"/>
+          </linearGradient>
+          <linearGradient id="velvet-fold-l" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#190508" stop-opacity="0.7"/>
+            <stop offset="50%" stop-color="#7D313D" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#23080C" stop-opacity="0.8"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,0 L118,0 C112,180 86,360 66,470 C88,595 114,790 120,1000 L0,1000 Z" fill="url(#velvet-base-l)"/>
+        <path d="M18,0 C32,200 44,370 52,470 C40,620 26,810 22,1000 L44,1000 C50,800 60,605 64,470 C62,360 54,190 48,0 Z" fill="url(#velvet-fold-l)"/>
+        <path d="M62,0 C74,195 72,365 65,470 C74,610 88,805 94,1000 L114,1000 C106,795 84,595 66,470 C84,360 104,180 110,0 Z" fill="url(#velvet-fold-l)" opacity="0.85"/>
+      </svg>
+      <svg class="curtain-tie" viewBox="0 0 120 90" fill="none">
+        <path d="M0,18 C36,24 62,34 70,38 C52,44 26,52 0,56" stroke="#B68F48" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M0,18 C36,24 62,34 70,38 C52,44 26,52 0,56" stroke="#E8C984" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+        <path d="M64,38 L58,82 M68,38 L66,85 M72,38 L74,82" stroke="#D4AF6A" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="68" cy="38" rx="8" ry="6" fill="#9E7B3B" stroke="#F0D79A" stroke-width="1.2"/>
+      </svg>
+    </div>
+    <div class="curtain-panel curtain-panel--right">
+      <svg class="curtain-fabric" viewBox="0 0 120 1000" preserveAspectRatio="none">
+        <path d="M0,0 L118,0 C112,180 86,360 66,470 C88,595 114,790 120,1000 L0,1000 Z" fill="url(#velvet-base-l)"/>
+        <path d="M18,0 C32,200 44,370 52,470 C40,620 26,810 22,1000 L44,1000 C50,800 60,605 64,470 C62,360 54,190 48,0 Z" fill="url(#velvet-fold-l)"/>
+        <path d="M62,0 C74,195 72,365 65,470 C74,610 88,805 94,1000 L114,1000 C106,795 84,595 66,470 C84,360 104,180 110,0 Z" fill="url(#velvet-fold-l)" opacity="0.85"/>
+      </svg>
+      <svg class="curtain-tie" viewBox="0 0 120 90" fill="none">
+        <path d="M0,18 C36,24 62,34 70,38 C52,44 26,52 0,56" stroke="#B68F48" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M0,18 C36,24 62,34 70,38 C52,44 26,52 0,56" stroke="#E8C984" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+        <path d="M64,38 L58,82 M68,38 L66,85 M72,38 L74,82" stroke="#D4AF6A" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="68" cy="38" rx="8" ry="6" fill="#9E7B3B" stroke="#F0D79A" stroke-width="1.2"/>
+      </svg>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container site-header__inner">
       <a href="index.html" class="brand-mark" aria-label="Vance Studio Home">
@@ -50,12 +95,26 @@
   </div>
 
   <main>
-    <!-- 1. Hero Section (85% Centered Frame with Overlapping Editorial Type) -->
+    <!-- 1. Hero Section (85% Centered Carousel + Unobstructed Editorial Type) -->
     <section class="hero" aria-label="Introduction">
       <div class="hero__stage">
-        <div class="hero__frame">
-          <div class="hero__media">
-            <img src="assets/images/herengracht.jpg" alt="Sunlit Herengracht Townhouse living room with cream limewash walls and burgundy mohair sofa" />
+        <div class="hero__frame" data-hero-carousel>
+          <div class="hero__carousel">
+            <div class="hero__slide is-active">
+              <img src="assets/images/herengracht.jpg" alt="Herengracht Townhouse living room in Amsterdam" />
+            </div>
+            <div class="hero__slide">
+              <img src="assets/images/kustlijn.jpg" alt="Villa Kustlijn coastal retreat in Noordwijk" />
+            </div>
+            <div class="hero__slide">
+              <img src="assets/images/atelier-oost.jpg" alt="Atelier Oost boutique salon in Rotterdam" />
+            </div>
+            <div class="hero__slide">
+              <img src="assets/images/vondel.jpg" alt="Maison Vondel dining and library room in Amsterdam Zuid" />
+            </div>
+            <div class="hero__slide">
+              <img src="assets/images/duin.jpg" alt="Paviljoen Duin coastal lounge in Bergen aan Zee" />
+            </div>
           </div>
           <div class="hero__scrim" aria-hidden="true"></div>
 
@@ -64,13 +123,30 @@
               Bespoke residential architecture &amp; tactile material curation across Amsterdam, Rotterdam, and Europe—shaped around northern light, honest timber, and enduring craft.
             </p>
           </div>
+
+          <button type="button" class="hero__arrow hero__arrow--prev" aria-label="Previous project image">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="hero__arrow hero__arrow--next" aria-label="Next project image">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+
+          <div class="hero__dots" role="tablist" aria-label="Project gallery pagination">
+            <button type="button" class="hero__dot is-active" aria-label="Slide 1" aria-selected="true"></button>
+            <button type="button" class="hero__dot" aria-label="Slide 2" aria-selected="false"></button>
+            <button type="button" class="hero__dot" aria-label="Slide 3" aria-selected="false"></button>
+            <button type="button" class="hero__dot" aria-label="Slide 4" aria-selected="false"></button>
+            <button type="button" class="hero__dot" aria-label="Slide 5" aria-selected="false"></button>
+          </div>
         </div>
 
         <div class="hero__content">
-          <h1 class="display-xl hero__title">Quietly Sculpted Spaces.</h1>
-          <p class="hero__subtext">
-            Private residences and intimate salons composed with warm limestone, smoked oak, and quiet permanence.
-          </p>
+          <div class="hero__content-text">
+            <h1 class="display-xl hero__title">Quietly Sculpted Spaces.</h1>
+            <p class="hero__subtext">
+              Private residences and intimate salons composed with warm limestone, smoked oak, and quiet permanence.
+            </p>
+          </div>
           <a href="projects.html" class="editorial-link">
             Explore Selected Works <span class="arrow" aria-hidden="true">→</span>
           </a>
@@ -83,13 +159,25 @@
     <section class="section philosophy">
       <div class="container">
         <div class="philosophy__spread">
-          <div class="reveal">
+          <div class="reveal--slide-left">
             <blockquote class="philosophy__lead">
               “Where architecture whispers and materials age with grace.”
             </blockquote>
           </div>
 
-          <div class="philosophy__body reveal reveal-delay-1">
+          <div class="philosophy__body reveal--slide-right reveal-delay-1">
+            <!-- Dangling Certified Architectural Practice Seal -->
+            <div class="certified-badge" title="BIID &amp; BNI Certified Architectural Practice">
+              <svg width="56" height="76" viewBox="0 0 56 76" fill="none" aria-hidden="true">
+                <line x1="28" y1="0" x2="28" y2="18" stroke="#A68966" stroke-width="1.5"/>
+                <circle cx="28" cy="3" r="2.5" fill="#4B1C23"/>
+                <path d="M21 52 L17 72 L28 65 L39 72 L35 52" fill="#4B1C23"/>
+                <circle cx="28" cy="36" r="19" fill="#4B1C23" stroke="#C5A059" stroke-width="2"/>
+                <circle cx="28" cy="36" r="14.5" stroke="#F6F2EA" stroke-width="0.75" stroke-dasharray="2 2"/>
+                <path d="M22.5 36.5 L26 40 L34 31.5" stroke="#F6F2EA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
             <p class="philosophy__copy">
               We design private residences and intimate salons rooted in tactility, warmth, and enduring calm. Every threshold is studied for how northern European daylight moves across hand-troweled limewash, smoked oak, and honed limestone.
             </p>
@@ -142,7 +230,7 @@
       </div>
     </section>
 
-    <div class="burgundy-divider" aria-hidden="true"></div>
+    <div class="burgundy-divider reveal" aria-hidden="true"></div>
 
     <!-- 3. Selected Works (Asymmetric Editorial Grid) -->
     <section class="section">
@@ -157,10 +245,20 @@
         </div>
 
         <div class="works-asymmetric">
-          <!-- 01. Herengracht Townhouse (Split Burgundy Feature Card) -->
-          <a href="project-detail.html?project=herengracht" class="work-card work-card--feature reveal">
+          <!-- 01. Herengracht Townhouse -->
+          <a href="project-detail.html?project=herengracht" class="work-card work-card--feature reveal--clip">
             <div class="work-card__media">
-              <img src="assets/images/herengracht.jpg" alt="Herengracht Townhouse in Amsterdam" loading="lazy" />
+              <div class="mini-carousel" data-mini-carousel="4500">
+                <div class="mini-carousel__slide is-active">
+                  <img src="assets/images/herengracht.jpg" alt="Herengracht Townhouse in Amsterdam" loading="lazy" />
+                </div>
+                <div class="mini-carousel__slide">
+                  <img src="assets/images/detail-kitchen.jpg" alt="Herengracht Townhouse smoked oak kitchen" loading="lazy" />
+                </div>
+                <div class="mini-carousel__slide">
+                  <img src="assets/images/detail-stair.jpg" alt="Herengracht Townhouse plaster staircase" loading="lazy" />
+                </div>
+              </div>
             </div>
             <div class="work-card__dossier">
               <div>
@@ -178,9 +276,19 @@
           </a>
 
           <!-- 02. Villa Kustlijn (Left Landscape Anchor) -->
-          <a href="project-detail.html?project=kustlijn" class="work-card work-card--offset-left reveal">
+          <a href="project-detail.html?project=kustlijn" class="work-card work-card--offset-left reveal--slide-left">
             <div class="work-card__media work-card__media--landscape">
-              <img src="assets/images/kustlijn.jpg" alt="Villa Kustlijn coastal retreat in Noordwijk" loading="lazy" />
+              <div class="mini-carousel" data-mini-carousel="5100">
+                <div class="mini-carousel__slide is-active">
+                  <img src="assets/images/kustlijn.jpg" alt="Villa Kustlijn coastal retreat in Noordwijk" loading="lazy" />
+                </div>
+                <div class="mini-carousel__slide">
+                  <img src="assets/images/detail-bath.jpg" alt="Villa Kustlijn limestone spa bath" loading="lazy" />
+                </div>
+                <div class="mini-carousel__slide">
+                  <img src="assets/images/detail-salon.jpg" alt="Villa Kustlijn linen-draped reading corner" loading="lazy" />
+                </div>
+              </div>
             </div>
             <div class="work-card__meta">
               <h3 class="work-card__title">
@@ -194,9 +302,19 @@
           </a>
 
           <!-- 03. Atelier Oost -->
-          <a href="project-detail.html?project=atelier-oost" class="work-card work-card--offset-right reveal reveal-delay-1">
+          <a href="project-detail.html?project=atelier-oost" class="work-card work-card--offset-right reveal--slide-right reveal-delay-1">
             <div class="work-card__media work-card__media--landscape">
-              <img src="assets/images/atelier-oost.jpg" alt="Atelier Oost boutique studio in Rotterdam" loading="lazy" />
+              <div class="mini-carousel" data-mini-carousel="4800">
+                <div class="mini-carousel__slide is-active">
+                  <img src="assets/images/atelier-oost.jpg" alt="Atelier Oost boutique studio in Rotterdam" loading="lazy" />
+                </div>
+                <div class="mini-carousel__slide">
+                  <img src="assets/images/detail-salon.jpg" alt="Atelier Oost burgundy mohair seating" loading="lazy" />
+                </div>
+                <div class="mini-carousel__slide">
+                  <img src="assets/images/detail-kitchen.jpg" alt="Atelier Oost hospitality counter" loading="lazy" />
+                </div>
+              </div>
             </div>
             <div class="work-card__meta">
               <h3 class="work-card__title">
@@ -210,9 +328,19 @@
           </a>
 
           <!-- 04. Maison Vondel -->
-          <a href="project-detail.html?project=vondel" class="work-card work-card--offset-left reveal">
+          <a href="project-detail.html?project=vondel" class="work-card work-card--offset-left reveal--slide-left">
             <div class="work-card__media work-card__media--landscape">
-              <img src="assets/images/vondel.jpg" alt="Maison Vondel dining and library room in Amsterdam Zuid" loading="lazy" />
+              <div class="mini-carousel" data-mini-carousel="5400">
+                <div class="mini-carousel__slide is-active">
+                  <img src="assets/images/vondel.jpg" alt="Maison Vondel dining and library room in Amsterdam Zuid" loading="lazy" />
+                </div>
+                <div class="mini-carousel__slide">
+                  <img src="assets/images/detail-stair.jpg" alt="Maison Vondel townhouse staircase" loading="lazy" />
+                </div>
+                <div class="mini-carousel__slide">
+                  <img src="assets/images/detail-kitchen.jpg" alt="Maison Vondel smoked oak kitchen" loading="lazy" />
+                </div>
+              </div>
             </div>
             <div class="work-card__meta">
               <h3 class="work-card__title">
@@ -226,9 +354,19 @@
           </a>
 
           <!-- 05. Paviljoen Duin -->
-          <a href="project-detail.html?project=duin" class="work-card work-card--offset-right reveal reveal-delay-1">
+          <a href="project-detail.html?project=duin" class="work-card work-card--offset-right reveal--slide-right reveal-delay-1">
             <div class="work-card__media work-card__media--landscape">
-              <img src="assets/images/duin.jpg" alt="Paviljoen Duin coastal lounge in Bergen aan Zee" loading="lazy" />
+              <div class="mini-carousel" data-mini-carousel="4600">
+                <div class="mini-carousel__slide is-active">
+                  <img src="assets/images/duin.jpg" alt="Paviljoen Duin coastal lounge in Bergen aan Zee" loading="lazy" />
+                </div>
+                <div class="mini-carousel__slide">
+                  <img src="assets/images/kustlijn.jpg" alt="Paviljoen Duin sunlit coastal pavilion" loading="lazy" />
+                </div>
+                <div class="mini-carousel__slide">
+                  <img src="assets/images/detail-bath.jpg" alt="Paviljoen Duin monolithic stone bath" loading="lazy" />
+                </div>
+              </div>
             </div>
             <div class="work-card__meta">
               <h3 class="work-card__title">

@@ -6,6 +6,97 @@
   'use strict';
 
   /* ------------------------------------------------------------------------
+     0. Preloader 3D Stage Curtain Draw & Staggered Hero Reveal
+     ------------------------------------------------------------------------ */
+  const stageCurtains = document.getElementById('stage-curtains');
+  if (stageCurtains) {
+    window.requestAnimationFrame(() => {
+      window.setTimeout(() => {
+        stageCurtains.classList.add('is-open');
+        document.body.classList.add('is-loaded');
+      }, 420);
+    });
+  } else {
+    document.body.classList.add('is-loaded');
+  }
+
+  /* ------------------------------------------------------------------------
+     0c. Recent Commissions Auto-Advancing Mini-Carousels (No Pagination)
+     ------------------------------------------------------------------------ */
+  const miniCarousels = document.querySelectorAll('[data-mini-carousel]');
+  miniCarousels.forEach((carousel) => {
+    const slides = carousel.querySelectorAll('.mini-carousel__slide');
+    if (slides.length < 2) return;
+
+    const intervalMs = Number(carousel.dataset.miniCarousel) || 4800;
+    let index = 0;
+
+    const tick = () => {
+      index = (index + 1) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('is-active', i === index));
+    };
+
+    let timer = window.setInterval(tick, intervalMs);
+    const parentCard = carousel.closest('.work-card');
+    if (parentCard) {
+      parentCard.addEventListener('mouseenter', () => window.clearInterval(timer));
+      parentCard.addEventListener('mouseleave', () => {
+        timer = window.setInterval(tick, intervalMs);
+      });
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     0b. Hero Project Carousel
+     ------------------------------------------------------------------------ */
+  const heroCarousel = document.querySelector('[data-hero-carousel]');
+  if (heroCarousel) {
+    const slides = heroCarousel.querySelectorAll('.hero__slide');
+    const dots = heroCarousel.querySelectorAll('.hero__dot');
+    const prevBtn = heroCarousel.querySelector('.hero__arrow--prev');
+    const nextBtn = heroCarousel.querySelector('.hero__arrow--next');
+    let currentIndex = 0;
+    let autoTimer = null;
+
+    const goToSlide = (idx) => {
+      currentIndex = (idx + slides.length) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle('is-active', i === currentIndex));
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === currentIndex);
+        dot.setAttribute('aria-selected', String(i === currentIndex));
+      });
+    };
+
+    const restartAuto = () => {
+      if (autoTimer) window.clearInterval(autoTimer);
+      autoTimer = window.setInterval(() => goToSlide(currentIndex + 1), 6500);
+    };
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        goToSlide(currentIndex - 1);
+        restartAuto();
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        goToSlide(currentIndex + 1);
+        restartAuto();
+      });
+    }
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => {
+        goToSlide(i);
+        restartAuto();
+      });
+    });
+
+    restartAuto();
+  }
+
+  /* ------------------------------------------------------------------------
      1. Header Scroll Transition & Slide-Up / Slide-Down Behavior
      ------------------------------------------------------------------------ */
   const header = document.querySelector('.site-header');
@@ -73,7 +164,7 @@
   /* ------------------------------------------------------------------------
      3. Scroll Reveals (IntersectionObserver)
      ------------------------------------------------------------------------ */
-  const revealElements = document.querySelectorAll('.reveal');
+  const revealElements = document.querySelectorAll('.reveal, .reveal--clip, .reveal--slide-left, .reveal--slide-right');
   if (revealElements.length > 0 && 'IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver(
       (entries, observer) => {
@@ -143,8 +234,14 @@
         area: '420 m²',
         heroImage: 'assets/images/herengracht.jpg',
         heroAlt: 'Herengracht Townhouse living room with cream limewash walls and burgundy mohair sofa',
-        cropImage: 'assets/images/atelier-oost.jpg',
-        cropAlt: 'Custom joinery and tactile architectural detail inside Herengracht Townhouse',
+        cropImage: 'assets/images/detail-stair.jpg',
+        cropAlt: 'Sculptural curved plaster staircase inside Herengracht Townhouse',
+        gallery: [
+          { src: 'assets/images/detail-kitchen.jpg', alt: 'Herengracht Townhouse smoked oak and travertine kitchen' },
+          { src: 'assets/images/detail-stair.jpg', alt: 'Herengracht Townhouse curved plaster staircase' },
+          { src: 'assets/images/detail-salon.jpg', alt: 'Herengracht Townhouse private reading nook with burgundy mohair' },
+          { src: 'assets/images/detail-bath.jpg', alt: 'Herengracht Townhouse honed limestone bathroom' }
+        ],
         briefHeading: 'Restoring canal-house grandeur with quiet restraint.',
         paragraphs: [
           'Behind an eighteenth-century brick facade on the Herengracht, the brief called for a serene primary residence that honoured historic proportions without feeling like a museum. We stripped away decades of compartmentalized partitions to restore long sightlines from the front canal salon to the private garden.',
@@ -168,8 +265,14 @@
         area: '360 m²',
         heroImage: 'assets/images/kustlijn.jpg',
         heroAlt: 'Villa Kustlijn coastal retreat with pale travertine and raw brushed oak',
-        cropImage: 'assets/images/herengracht.jpg',
-        cropAlt: 'Sunlit architectural lounge inside Villa Kustlijn',
+        cropImage: 'assets/images/detail-bath.jpg',
+        cropAlt: 'Honed limestone spa bath inside Villa Kustlijn',
+        gallery: [
+          { src: 'assets/images/detail-bath.jpg', alt: 'Villa Kustlijn limestone bathroom overlooking the dunes' },
+          { src: 'assets/images/detail-kitchen.jpg', alt: 'Villa Kustlijn brushed oak coastal kitchen' },
+          { src: 'assets/images/detail-salon.jpg', alt: 'Villa Kustlijn linen-draped reading corner' },
+          { src: 'assets/images/duin.jpg', alt: 'Villa Kustlijn dune terrace lounge' }
+        ],
         briefHeading: 'A coastal sanctuary shaped by wind, salt air, and soft horizons.',
         paragraphs: [
           'Set just behind the dunes of Noordwijk, Villa Kustlijn was conceived as a year-round retreat for an international family. Every surface was chosen to weather gracefully alongside shifting North Sea light.',
@@ -193,8 +296,14 @@
         area: '215 m²',
         heroImage: 'assets/images/atelier-oost.jpg',
         heroAlt: 'Atelier Oost boutique salon with dark espresso timber and burgundy velvet banquette',
-        cropImage: 'assets/images/kustlijn.jpg',
-        cropAlt: 'Material study and calm daylight lounge at Atelier Oost',
+        cropImage: 'assets/images/detail-salon.jpg',
+        cropAlt: 'Intimate burgundy mohair seating nook at Atelier Oost',
+        gallery: [
+          { src: 'assets/images/detail-salon.jpg', alt: 'Atelier Oost private consultation lounge' },
+          { src: 'assets/images/detail-kitchen.jpg', alt: 'Atelier Oost hospitality espresso counter' },
+          { src: 'assets/images/detail-stair.jpg', alt: 'Atelier Oost sculptural plaster circulation' },
+          { src: 'assets/images/vondel.jpg', alt: 'Atelier Oost timber library study' }
+        ],
         briefHeading: 'An intimate private salon for unhurried conversation and craft.',
         paragraphs: [
           'Located in a former industrial warehouse in Rotterdam, Atelier Oost serves as a private client salon and hospitality space. Rather than concealing the building’s structural rhythm, we framed it with deeply saturated, tactile interventions.',
@@ -218,8 +327,14 @@
         area: '290 m²',
         heroImage: 'assets/images/vondel.jpg',
         heroAlt: 'Maison Vondel dining and library room in Amsterdam Zuid',
-        cropImage: 'assets/images/herengracht.jpg',
-        cropAlt: 'Warm limewash and natural daylight inside Maison Vondel',
+        cropImage: 'assets/images/detail-kitchen.jpg',
+        cropAlt: 'Smoked oak and travertine kitchen inside Maison Vondel',
+        gallery: [
+          { src: 'assets/images/detail-kitchen.jpg', alt: 'Maison Vondel custom kitchen island' },
+          { src: 'assets/images/detail-stair.jpg', alt: 'Maison Vondel sculptural townhouse stair' },
+          { src: 'assets/images/detail-salon.jpg', alt: 'Maison Vondel collector reading room' },
+          { src: 'assets/images/detail-bath.jpg', alt: 'Maison Vondel limestone primary bath' }
+        ],
         briefHeading: 'A quiet collector’s townhouse overlooking the Vondelpark.',
         paragraphs: [
           'Designed for a private art collector in Amsterdam Zuid, Maison Vondel balances gallery-grade clarity with domestic warmth. Custom smoked-walnut library shelving anchors the dining salon without overwhelming the morning light.',
@@ -245,6 +360,12 @@
         heroAlt: 'Paviljoen Duin coastal lounge in Bergen aan Zee',
         cropImage: 'assets/images/kustlijn.jpg',
         cropAlt: 'Dune light and raw linen detail at Paviljoen Duin',
+        gallery: [
+          { src: 'assets/images/kustlijn.jpg', alt: 'Paviljoen Duin sunlit coastal pavilion wing' },
+          { src: 'assets/images/detail-bath.jpg', alt: 'Paviljoen Duin monolithic stone bath' },
+          { src: 'assets/images/detail-kitchen.jpg', alt: 'Paviljoen Duin oak and travertine kitchen' },
+          { src: 'assets/images/detail-salon.jpg', alt: 'Paviljoen Duin fireside armchair nook' }
+        ],
         briefHeading: 'Low-slung coastal architecture nestled into the Bergen dunes.',
         paragraphs: [
           'Paviljoen Duin was conceived as a grounded retreat where interior and landscape blur seamlessly. Raw limestone floors run continuously beneath warm oak ceiling beams, framing panoramic views of marram grass and sea sky.',
@@ -295,6 +416,19 @@
     const bodyContainer = caseRoot.querySelector('[data-field="paragraphs"]');
     if (bodyContainer) {
       bodyContainer.innerHTML = data.paragraphs.map((p) => `<p>${p}</p>`).join('');
+    }
+
+    const galleryContainer = caseRoot.querySelector('[data-field="gallery"]');
+    if (galleryContainer && Array.isArray(data.gallery)) {
+      galleryContainer.innerHTML = data.gallery
+        .map(
+          (item) => `
+          <figure class="case-gallery__item">
+            <img src="${item.src}" alt="${item.alt}" loading="lazy" />
+          </figure>
+        `
+        )
+        .join('');
     }
 
     const materialsContainer = caseRoot.querySelector('[data-field="materials"]');

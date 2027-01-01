@@ -12,6 +12,51 @@
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
+  <!-- Animated 3D Burgundy Velvet Curtain with Gold Rope Tie-Backs -->
+  <div id="stage-curtains" class="stage-curtains" aria-hidden="true">
+    <div class="curtain-panel curtain-panel--left">
+      <svg class="curtain-fabric" viewBox="0 0 120 1000" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="velvet-base-l" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#22080C"/>
+            <stop offset="22%" stop-color="#4B1C23"/>
+            <stop offset="44%" stop-color="#6E2833"/>
+            <stop offset="68%" stop-color="#371016"/>
+            <stop offset="88%" stop-color="#581F28"/>
+            <stop offset="100%" stop-color="#260A0E"/>
+          </linearGradient>
+          <linearGradient id="velvet-fold-l" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#190508" stop-opacity="0.7"/>
+            <stop offset="50%" stop-color="#7D313D" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#23080C" stop-opacity="0.8"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,0 L118,0 C112,180 86,360 66,470 C88,595 114,790 120,1000 L0,1000 Z" fill="url(#velvet-base-l)"/>
+        <path d="M18,0 C32,200 44,370 52,470 C40,620 26,810 22,1000 L44,1000 C50,800 60,605 64,470 C62,360 54,190 48,0 Z" fill="url(#velvet-fold-l)"/>
+        <path d="M62,0 C74,195 72,365 65,470 C74,610 88,805 94,1000 L114,1000 C106,795 84,595 66,470 C84,360 104,180 110,0 Z" fill="url(#velvet-fold-l)" opacity="0.85"/>
+      </svg>
+      <svg class="curtain-tie" viewBox="0 0 120 90" fill="none">
+        <path d="M0,18 C36,24 62,34 70,38 C52,44 26,52 0,56" stroke="#B68F48" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M0,18 C36,24 62,34 70,38 C52,44 26,52 0,56" stroke="#E8C984" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+        <path d="M64,38 L58,82 M68,38 L66,85 M72,38 L74,82" stroke="#D4AF6A" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="68" cy="38" rx="8" ry="6" fill="#9E7B3B" stroke="#F0D79A" stroke-width="1.2"/>
+      </svg>
+    </div>
+    <div class="curtain-panel curtain-panel--right">
+      <svg class="curtain-fabric" viewBox="0 0 120 1000" preserveAspectRatio="none">
+        <path d="M0,0 L118,0 C112,180 86,360 66,470 C88,595 114,790 120,1000 L0,1000 Z" fill="url(#velvet-base-l)"/>
+        <path d="M18,0 C32,200 44,370 52,470 C40,620 26,810 22,1000 L44,1000 C50,800 60,605 64,470 C62,360 54,190 48,0 Z" fill="url(#velvet-fold-l)"/>
+        <path d="M62,0 C74,195 72,365 65,470 C74,610 88,805 94,1000 L114,1000 C106,795 84,595 66,470 C84,360 104,180 110,0 Z" fill="url(#velvet-fold-l)" opacity="0.85"/>
+      </svg>
+      <svg class="curtain-tie" viewBox="0 0 120 90" fill="none">
+        <path d="M0,18 C36,24 62,34 70,38 C52,44 26,52 0,56" stroke="#B68F48" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M0,18 C36,24 62,34 70,38 C52,44 26,52 0,56" stroke="#E8C984" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+        <path d="M64,38 L58,82 M68,38 L66,85 M72,38 L74,82" stroke="#D4AF6A" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="68" cy="38" rx="8" ry="6" fill="#9E7B3B" stroke="#F0D79A" stroke-width="1.2"/>
+      </svg>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container site-header__inner">
       <a href="index.html" class="brand-mark" aria-label="Vance Studio Home">
